@@ -6,9 +6,13 @@ contract WriteToDoubleMapping {
 
     function main(address user, address token, uint256 value) external {
         assembly {
-            // your code here
-            // set the `value` for a `user` and a `token`
-            // Hint: https://www.rareskills.io/post/solidity-dynamic
+            mstore(0x00, user)
+            mstore(0x20, balances.slot)
+
+            mstore(0x20, keccak256(0x00, 0x40))
+            mstore(0x00, token)
+
+            sstore(keccak256(0x00, 0x40), value)
         }
     }
 }
