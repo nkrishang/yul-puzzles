@@ -9,9 +9,14 @@ contract WriteToPacked64 {
 
     function main(uint256 v) external {
         assembly {
-            // your code here
-            // change the value of `writeHere` storage variable to `v`
-            // be careful not to alter the value of `someValue` variable
+
+            let mask := 0xffffffffffffffff
+            let cleaned := and(v, mask)
+
+            let slotValue := sload(someValue1.slot)
+            let newValue := or(and(slotValue, not(shl(64, mask))), shl(64, cleaned))
+
+            sstore(someValue1.slot, newValue)
         }
     }
 }
