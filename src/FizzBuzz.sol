@@ -4,13 +4,35 @@ pragma solidity ^0.8.13;
 contract FizzBuzz {
     function main(uint256 num) external pure returns (string memory) {
         assembly {
-            // your code here
-            // if `num` is divisible by 3 return the word "fizz",
-            // if divisible by 5 with the word "buzz",
-            // if divisible by both 3 and 5 return the word "fizzbuzz",
-            // else return an empty string "".
+            // Hex for "fizz" (len: 4 bytes)
+            let fizz := 0x66697a7a00000000000000000000000000000000000000000000000000000000
+            // Hex for "buzz" (len: 4 bytes)
+            let buzz := 0x62757a7a00000000000000000000000000000000000000000000000000000000
+            // Hex for "fizzbuzz" (len: 8 bytes)
+            let fizzbuzz := 0x66697a7a62757a7a000000000000000000000000000000000000000000000000
 
-            // Assume `num` is greater than 0.
+            let fmp := mload(0x40)
+
+            if iszero(mod(num, 15)) {
+                mstore(fmp, 0x20)
+                mstore(add(fmp, 0x20), 8)
+                mstore(add(fmp, 0x40), fizzbuzz)
+                return(fmp, 0x48)
+            }
+
+            if iszero(mod(num, 3)) {
+                mstore(fmp, 0x20)
+                mstore(add(fmp, 0x20), 4)
+                mstore(add(fmp, 0x40), fizz)
+                return(fmp, 0x44)
+            }
+
+            if iszero(mod(num, 5)) {
+                mstore(fmp, 0x20)
+                mstore(add(fmp, 0x20), 4)
+                mstore(add(fmp, 0x40), buzz)
+                return(fmp, 0x44)
+            }
         }
     }
 }
