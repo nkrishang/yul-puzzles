@@ -4,15 +4,11 @@ pragma solidity ^0.8.13;
 contract Double {
 
   function main(uint256 x) external pure returns (uint256) {
-      assembly {
-          // your code here
-          // return 2 * x using assembly
-          // assume x will always be less
-          // than half type(uint256).max
-          // so it won't overflow
-          // hint: x can be directly accessed in assembly
+      assembly {          
+          let result := mul(2, x)
 
-          // see here for how to multiply in YUL: https://docs.soliditylang.org/en/latest/yul.html#evm-dialect
+          mstore(0x00, result)
+          return(0x00, 0x20)
       }
   }
 }
