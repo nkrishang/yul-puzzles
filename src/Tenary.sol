@@ -6,10 +6,17 @@ contract Tenary {
 
     function main(uint256 a, uint256 b, uint256 c) external {
         assembly {
-            // your code here
-            // store `10` in the storage variable `result` if a > b,
-            // else if b > c, store `20`,
-            // else, store `30`
+            let val := 30
+
+            if gt(b,c) {
+                val := 20
+            }
+
+            if gt(a,b) {
+                val := 10    
+            }
+
+            sstore(result.slot, val)
         }
     }
 }
