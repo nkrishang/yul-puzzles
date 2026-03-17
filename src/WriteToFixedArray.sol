@@ -6,9 +6,13 @@ contract WriteToFixedArray {
 
     function main(uint256[5] memory x) external {
         assembly {
-            // your code here
-            // store the values in the fixed array `x` in the storage variable `writeHere`
-            // Hint: https://www.rareskills.io/post/solidity-dynamic
+            
+            let loc := writeHere.slot
+
+            for { let i := 0 } lt(i, 5) { i := add(i, 1) } {
+                let item := mload(add(x, mul(0x20, i)))
+                sstore(add(loc, i), item)
+            }
         }
     }
 
