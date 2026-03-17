@@ -6,9 +6,17 @@ contract WriteToDynamicArray {
 
     function main(uint256[] memory x) external {
         assembly {
-            // your code here
-            // store the values in the DYNAMIC array `x` in the storage variable `writeHere`
-            // Hint: https://www.rareskills.io/post/solidity-dynamic
+            let len := mload(x)
+            sstore(writeHere.slot, len)
+
+            mstore(0x00, writeHere.slot)
+            let loc := keccak256(0x00, 0x20)
+            let itemsStart := add(x, 0x20)
+
+            for { let i := 0 } lt(i, len) { i := add(i, 1) } {
+                let item := mload(add(itemsStart, mul(i, 0x20)))
+                sstore(add(loc, i), item)
+            }
         }
     }
 
