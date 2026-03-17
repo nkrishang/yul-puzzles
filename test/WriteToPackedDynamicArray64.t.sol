@@ -20,6 +20,10 @@ contract WriteToPackedDynamicArray64Test is Test {
         v[4] = 75;
 
         c.main(v[0], v[1], v[2], v[3], v[4]);
+        assertEq(v[0], c.writeHere(0));
+        assertEq(v[1], c.writeHere(1));
+        assertEq(v[2], c.writeHere(2));
         assertEq(v[3], c.writeHere(3));
+        assertEq(v[4], c.writeHere(4));
     }
 }
