@@ -7,10 +7,19 @@ contract BatchEvents {
 
     function main(address[] memory emitters, bytes32[] memory ids, uint256[] memory nums) external {
         assembly {
-            // your code here
-            // emit the `MyEvent(address,bytes32,uint256)` event
-            // Assuming all arrays (emitters, ids, and nums) are of equal length.
-            // iterate over the set of parameters and emit events based on the array length.
+            let topic := 0x044d482819499c9d5fde1245ce63873b1259fc52fc78651ccdcdf7392637d374
+
+            let len := mload(emitters)
+            let ceil := add(len, 1)
+
+            for { let i := 1 } lt(i, ceil) { i := add(i, 1) } {
+                
+                let offset :=  mul(0x20, i)
+
+                mstore(0x00, mload(add(nums, offset)))
+
+                log3(0x00, 0x20, topic, mload(add(emitters, offset)), mload(add(ids, offset)))
+            }
         }
     }
 }
