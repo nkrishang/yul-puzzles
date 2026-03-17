@@ -12,6 +12,14 @@ contract WriteToPacked128 {
             // be careful not to alter the value of `someValue` variable
             // Hint: storage slots are arranged sequentially. Determine the storage slot of `writeHere`
             // and use `sstore` to modify only the `writeHere` variable.
+
+            let mask := 0xffffffffffffffffffffffffffffffff
+            let cleaned := and(v, mask)
+
+            let slotValue := sload(writeHere.slot)
+            let newValue := or(and(slotValue, not(mask)), cleaned)
+
+            sstore(writeHere.slot, newValue)
         }
     }
 }
