@@ -7,9 +7,32 @@ contract EventWithComplexData {
 
     function main(address emitter, address[] memory players, uint256[] memory scores) external {
         assembly {
-            // your code here
-            // emit the `MyEvent(address,address[],uint256[])` event
-            // Hint: Use `log2` to emit the event with the hash as the topic0 and `emitter` as topic1, then the data
+            let topic := 0x06af3d8f9866c9f54dcf425d9da9f75849af90454a25bca9df5fb24d80683e6a
+
+            // ABI Encoding of arrays (setting fmp=0):
+            //
+            //  Pos (add to FMP)                                Data
+            //
+            //      0x00            0x0000000000000000000000000000000000000000000000000000000000000040 <-- offset: relative pos of players array
+            //      0x20            0x00000000000000000000000000000000000000000000000000000000000000?0 <-- offset: relative pos of scores array
+            //      0x40            0x0000000000000000000000000000000000000000000000000000000000000001 <-- players array length
+            //      0x60            0x0000000000000000000000000000000000000000000000000000000000000002 <-- players array elem-1
+            //      0x80            0x0000000000000000000000000000000000000000000000000000000000000003 <-- players array elem-2
+            //
+            //      ...                                                                                         ...
+            //
+            //      0x?0            0x00000000000000000000000000000000000000000000000000000000000000?0 <-- scores array length
+            //      0x20            0x00000000000000000000000000000000000000000000000000000000000000?0 <-- scores array elem-1
+            //      0x20            0x00000000000000000000000000000000000000000000000000000000000000?0 <-- scores array elem-2
+            //      ...                                                                                         ...
+
+            let fmp := mload(0x40)
+            let start := sub(players, 0x40)
+
+            mstore(start, 0x40)                                          // `players` array offset
+            mstore(add(start, 0x20), add(0x40, sub(scores, players)))    // `scores` array offset
+
+            log2(start, sub(fmp, start), topic, emitter)
         }
     }
 }
