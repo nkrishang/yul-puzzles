@@ -10,10 +10,12 @@ contract ReadFromMapping {
 
     function main(uint256 index) external view returns (uint256) {
         assembly {
-            // your code here
-            // read the value at the `index` in the mapping `readMe`
-            // and return it
-            // Hint: https://www.rareskills.io/post/solidity-dynamic
+            mstore(0x00, index)
+            mstore(0x20, readMe.slot)
+            let loc := keccak256(0x00, 0x40)
+
+            mstore(0x00, sload(loc))
+            return(0x00, 0x20)
         }
     }
 }
