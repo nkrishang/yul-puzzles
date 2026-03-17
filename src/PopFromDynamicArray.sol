@@ -6,10 +6,13 @@ contract PopFromDynamicArray {
 
     function main() external {
         assembly {
-            // your code here
-            // pop the last element from the dynamic array `popFromMe`
-            // dont forget to clean the popped element's slot.
-            // Hint: https://www.rareskills.io/post/solidity-dynamic
+            let targetLen := sub(sload(popFromMe.slot), 1)
+
+            mstore(0x00, popFromMe.slot)
+            let loc := keccak256(0x00, 0x20)
+
+            sstore(add(loc, targetLen), 0x00)
+            sstore(popFromMe.slot, targetLen)
         }
     }
 
