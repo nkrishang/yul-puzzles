@@ -41,10 +41,17 @@ pragma solidity ^0.8.13;
 contract DeployOneByte {
     function main() external returns (address) {
         assembly {
-            // your code here
-            // create a contract that has a single byte in its code
-            // return the address of the contract
-            // hint: use the bytecode in the comment above
+            let bytecode := 0x6001600c60003960016000f300
+            mstore(0x00, shl(152, bytecode))
+
+            let ret := create(0, 0x00, 13)
+
+            if iszero(ret) {
+                revert(0,0)
+            }
+
+            mstore(0x00, ret)
+            return(0x00, 0x20)
         }
     }
 }
