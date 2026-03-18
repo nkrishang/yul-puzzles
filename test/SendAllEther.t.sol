@@ -13,7 +13,9 @@ contract SimpleAllEtherTest is Test {
 
     function test_SendAllEther(address to, uint256 amount) public {
         vm.assume(to.code.length == 0);
-        vm.assume(to != address(this) && uint160(to) > uint160(100));
+        // Exclude Foundry's console.log cheatcode address (0x636F6e736F6c652e6c6f67 is "console.log" in ASCII).
+        // It has no code but Foundry intercepts calls to it, reverting when it can't decode the calldata.
+        vm.assume(to != address(this) && uint160(to) > uint160(100) && to != address(0x000000000000000000636F6e736F6c652e6c6f67));
         vm.assume(amount > 0);
         vm.assume(to.balance == 0);
         
