@@ -5,10 +5,12 @@ contract SimpleCallWithValue {
 
     function main(address t) external payable {
         assembly {
-            // your code here
-            // call "t.foo()" while sending msg.value
-            // hint: "foo()" has function selector 0xc2985578
-            // hint: callvalue() returns the value of the current call
+            let selector := 0xc2985578
+            mstore(0x00, shl(224, selector))
+
+            if iszero(call(gas(), t, callvalue(), 0x00, 0x04, 0, 0)) {
+                revert(0,0)
+            }
        }
     }
 }
