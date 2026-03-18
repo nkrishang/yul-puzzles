@@ -5,9 +5,12 @@ contract SimpleCall {
 
     function main(address t) external payable {
         assembly {
-            // your code here
-            // call "t.foo()"
-            // hint: "foo()" has function selector 0xc2985578
+            let selector := 0xc2985578
+            mstore(0x00, shl(224, selector))
+
+            if iszero(call(gas(), t, 0, 0x00, 0x04, 0, 0)) {
+                revert(0,0)
+            }
        }
     }
 }
