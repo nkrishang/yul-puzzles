@@ -5,11 +5,14 @@ contract AbsoluteValue{
 
   function main(int256 x) external pure returns (uint256) {
       assembly {
-          // your code here
-          // return the absolute value of x
-          // hint: use signed comparisons
-          // hint: https://www.rareskills.io/post/signed-int-solidity
+        let res := x
 
+        if slt(x,0) {
+            res := sub(0,x)
+        }
+
+        mstore(0x00, res)
+        return(0x00, 0x20)
       }
   }
 }
